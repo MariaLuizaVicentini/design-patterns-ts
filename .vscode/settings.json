@@ -1,13 +1,20 @@
 {
-  "window.zoomLevel": 0,
-  "code-runner.executorMap": {
-    "typescript": "clear && npx ts-node --files --transpile-only",
-    "python": "clear && venv/bin/python"
-  },
-  "editor.codeActionsOnSave": {
-    "source.fixAll.eslint": "explicit",
-    "source.fixAll": "explicit"
-  },
-  "python.pythonPath": "venv/bin/python",
-  "cSpell.enabled": true
+    "window.zoomLevel": 0,
+
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+    "editor.detectIndentation": false,
+
+    "code-runner.executorMap": {
+        "typescript": "clear && npx ts-node --files --transpile-only",
+        "python": "clear && venv/bin/python"
+    },
+
+    "editor.codeActionsOnSave": {
+        "source.fixAll.eslint": "explicit",
+        "source.fixAll": "explicit"
+    },
+
+    "python.pythonPath": "venv/bin/python",
+    "cSpell.enabled": true
 }
