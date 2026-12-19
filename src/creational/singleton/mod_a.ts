@@ -1,7 +1,7 @@
 import { MyDatabaseClassic } from './db/my-database-classic';
 
 
-const myDatabaseClassic = MyDatabaseClassic.getInstance();
+const myDatabaseClassic = MyDatabaseClassic.instance;
 myDatabaseClassic.add({ name: 'malu', age: 23 });
 myDatabaseClassic.add({ name: 'amelia', age: 15 });
 myDatabaseClassic.add({ name: 'joao', age: 45 });

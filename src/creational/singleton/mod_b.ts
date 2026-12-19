@@ -1,7 +1,7 @@
 import { MyDatabaseClassic } from './db/my-database-classic';
 import { myDatabaseClassic as myDatabaseClassicFromModA } from './mod_a';
 
-const myDatabaseClassic = MyDatabaseClassic.getInstance();
+const myDatabaseClassic = MyDatabaseClassic.instance;
 myDatabaseClassic.add({ name: 'roberto', age: 23 });
 myDatabaseClassic.add({ name: 'juca', age: 15 });
 myDatabaseClassic.add({ name: 'luiza', age: 45 });
