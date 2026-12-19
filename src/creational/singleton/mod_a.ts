@@ -7,4 +7,4 @@ myDatabaseClassic.add({ name: 'amelia', age: 15 });
 myDatabaseClassic.add({ name: 'joao', age: 45 });
 myDatabaseClassic.add({ name: 'lucas', age: 26 });
 
-myDatabaseClassic.show();
+export { myDatabaseClassic };
