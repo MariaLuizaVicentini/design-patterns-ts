@@ -2,84 +2,46 @@
 
 ## Intenção
 
-Separar o processo de construção de um objeto complexo da sua utilização, permitindo montá-lo em diferentes etapas e configurações.
+Separar a construção de um objeto da sua utilização, permitindo montá-lo em diferentes etapas e configurações.
 
----
+## 1. Dor: que bagunça ele resolve?
 
-## Entendendo o Builder
+Imagine um objeto que precisa de muitas informações para ser criado.
 
-O Builder é um padrão de projeto utilizado para organizar a criação de objetos que possuem muitas configurações ou etapas de construção.
+Com o tempo, seu construtor pode receber tantos parâmetros que fica difícil entender o que cada um representa.
 
-Em vez de passar todas as informações de uma vez para um construtor, podemos dividir a criação em métodos menores, cada um responsável por configurar uma parte do objeto.
+Também pode ser necessário criar diferentes versões do mesmo objeto, com configurações distintas.
 
-**A ideia é construir o objeto aos poucos, até que ele esteja pronto para ser utilizado.**
+O Builder resolve isso dividindo a construção em etapas, deixando a criação mais organizada e fácil de entender.
 
-### Qual problema ele resolve?
+## 2. Peças: quem faz o quê?
 
-Imagine um objeto que precisa receber muitas informações para ser criado (o chamado *Telescoping Constructor*, ou múltiplas combinações de `null`/`undefined`).
+- **Produto (Product):** objeto que será construído.
+- **Builder:** responsável por montar o produto aos poucos.
+- **Interface (Builder Contract):** define os métodos que um Builder precisa implementar, quando existe essa necessidade.
+- **build():** finaliza a construção e entrega o objeto pronto.
+- **Director (opcional):** define uma sequência de construção, reutilizando as etapas do Builder.
 
-Com o tempo, seu construtor pode ficar difícil de entender, utilizar e manter.
+## 3. Fluxo: quem chama quem até o resultado?
 
-O Builder resolve esse problema separando a construção em etapas mais claras — e, quando há variações de montagem, usando um contrato (interface, classe abstrata ou protocolo) para definir as etapas sem colocar a implementação concreta nele.
+1. Criamos um Builder.
+2. Chamamos seus métodos para configurar cada parte do objeto.
+3. Cada método altera o estado interno do Builder e retorna `this`.
+4. Chamamos `build()` para finalizar a construção.
+5. O Builder entrega o objeto pronto.
+6. Se necessário, reseta seu estado interno para permitir uma nova construção.
 
-### Como funciona?
+**Resumindo:** configura aos poucos, finaliza e entrega o objeto pronto.
 
-1. Criamos o contrato/abstração (quando houver mais de um tipo de montagem) e a classe responsável pela construção do objeto (Builder).
-2. Cada método configura uma parte do objeto no Produto interno.
-3. Os métodos retornam `this`, permitindo encadear chamadas.
-4. Um método `build()` valida, reseta o estado interno (se necessário) e finaliza a construção retornando o objeto pronto.
+## 4. Custo: o que piora se eu usar isso à toa?
 
-### Exemplo de utilização
+- **Complexidade:** adiciona classes e métodos que talvez não sejam necessários.
+- **Mais código:** uma criação simples pode acabar exigindo um Builder inteiro.
+- **Manutenção:** é preciso manter o Builder atualizado conforme o Produto muda.
+- **Estado interno:** se não houver cuidado com o reset, uma construção pode carregar configurações da anterior.
 
-```typescript
-interface Meal {
-    main: string;
-    side?: string;
-    drink?: string;
-}
+## Quando faz sentido usar?
 
-interface MealBuilderContract {
-    setMain(main: string): this;
-    setSide(side: string): this;
-    setDrink(drink: string): this;
-    build(): Meal;
-}
+Quando um objeto possui muitas configurações, etapas de construção ou diferentes combinações possíveis.
 
-class MealBuilder implements MealBuilderContract {
-    private meal: Meal = { main: '' };
-
-    setMain(main: string): this {
-        this.meal.main = main;
-        return this;
-    }
-
-    setSide(side: string): this {
-        this.meal.side = side;
-        return this;
-    }
-
-    setDrink(drink: string): this {
-        this.meal.drink = drink;
-        return this;
-    }
-
-    build(): Meal {
-        if (!this.meal.main.trim()) {
-            throw new Error('Prato principal (main) é obrigatório.');
-        }
-
-        const result: Meal = { ...this.meal };
-        this.reset();
-        return result;
-    }
-
-    private reset(): void {
-        this.meal = { main: '' };
-    }
-}
-
-const meal = new MealBuilder()
-    .setMain('Hambúrguer')
-    .setSide('Batata frita')
-    .setDrink('Refrigerante')
-    .build();
+**Atenção:** nem todo objeto precisa de um Builder. Se um construtor simples já resolve o problema, adicionar esse padrão pode complicar algo que era simples.
