@@ -1,40 +1,61 @@
-# Builder - Creational (Criação)
+# Builder — Creational (Criação)
 
 ## Intenção
 
-Separar a criação de um objeto complexo do restante do código, permitindo construí-lo de diferentes maneiras.
+Separar o processo de construção de um objeto da sua utilização, permitindo montá-lo em diferentes etapas e configurações.
 
 ---
 
 ## Entendendo o Builder
 
-O Builder é um padrão que ajuda a criar objetos que possuem muitos detalhes ou etapas de construção.
+O Builder é um padrão de projeto utilizado para organizar a criação de objetos que possuem muitas configurações ou etapas de construção.
 
-Em vez de colocar toda a lógica de criação em um único construtor, dividimos esse processo em etapas.
+Em vez de passar todas as informações de uma vez para um construtor, podemos dividir a criação em métodos menores, cada um responsável por configurar uma parte do objeto.
 
-Com ele, podemos:
+**A ideia é construir o objeto aos poucos, até que ele esteja pronto para ser utilizado.**
 
-- Criar objetos aos poucos, etapa por etapa.
-- Separar o código que cria o objeto do código que utiliza esse objeto.
-- Encadear métodos (*Method Chaining*).
-- Criar diferentes versões ou configurações de um mesmo objeto.
+### Qual problema ele resolve?
 
-### Quando um objeto é considerado complexo?
+Imagine um objeto que precisa receber muitas informações para ser criado.
 
-- Quando possui muitos atributos ou configurações.
-- Quando é formado por vários outros objetos.
-- Quando precisa seguir várias etapas ou regras para ser criado.
+Com o tempo, seu construtor pode ficar difícil de entender, utilizar e manter.
+
+O Builder resolve esse problema separando a construção em etapas mais claras.
+
+### Como funciona?
+
+1. Criamos uma classe responsável pela construção do objeto (Builder).
+2. Cada método configura uma parte do objeto.
+3. Os métodos retornam `this`, permitindo encadear chamadas.
+4. Um método `build()` finaliza a construção e retorna o objeto pronto.
+
+### Exemplo de utilização
+
+```typescript
+const meal = new MealBuilder()
+    .setMain('Hambúrguer')
+    .setSide('Batata frita')
+    .setDrink('Refrigerante')
+    .build();
+```
+
+Nesse exemplo, cada método configura uma parte da refeição.
+
+O `build()` finaliza o processo e entrega o objeto construído.
 
 ---
+
 ## Como implementar?
 
-A implementação pode variar dependendo da linguagem, mas a ideia geralmente segue estes passos:
+A implementação pode variar dependendo da linguagem e da necessidade do projeto.
 
-1. **Criar a classe Builder:** ela será responsável por montar o objeto final.
-2. **Definir os métodos de construção:** cada método configura uma parte do objeto.
-3. **Retornar o próprio Builder:** os métodos retornam `this`, permitindo encadear chamadas (*Method Chaining*).
-4. **Criar um método para finalizar:** retorna o objeto pronto, depois de todas as configurações.
-5. **Separar a construção do uso:** quem utiliza o objeto não precisa conhecer todos os detalhes de como ele foi criado.
+De maneira geral, podemos seguir estes passos:
+
+1. **Criar o objeto:** definir a estrutura do objeto que será construído.
+2. **Criar o Builder:** criar uma classe responsável por montar esse objeto.
+3. **Definir os métodos:** cada método configura uma parte do objeto.
+4. **Retornar `this`:** permitir o encadeamento dos métodos (*Method Chaining*).
+5. **Criar o `build()`:** finalizar a construção e retornar o objeto pronto.
 
 ### Exemplo de fluxo
 
@@ -46,7 +67,7 @@ const user = new UserBuilder()
     .build();
 ```
 
-Nesse exemplo, o objeto é montado aos poucos. Cada método configura uma informação e o `build()` entrega o objeto final.
+O resultado é um objeto `User` construído a partir das configurações definidas no Builder.
 
 ---
 
@@ -54,10 +75,12 @@ Nesse exemplo, o objeto é montado aos poucos. Cada método configura uma inform
 
 Considere utilizar Builder quando:
 
-- A criação de um objeto começa a ficar muito complicada.
-- O construtor recebe muitos parâmetros.
-- Você precisa criar diferentes versões de um mesmo objeto.
-- A criação precisa acontecer em várias etapas.
+- A criação de um objeto possui muitas configurações.
+- O construtor começa a receber muitos parâmetros.
+- Existem diferentes maneiras de montar o mesmo tipo de objeto.
+- A construção precisa seguir várias etapas ou regras.
+
+**Atenção:** nem todo objeto precisa de um Builder. Se um construtor simples resolve o problema, não há necessidade de adicionar essa complexidade.
 
 ---
 
@@ -65,23 +88,23 @@ Considere utilizar Builder quando:
 
 ### Vantagens
 
-- **Organização:** separa a criação do objeto do código que utiliza ele.
-- **Reutilização:** permite usar o mesmo processo para criar objetos diferentes.
-- **Manutenção:** facilita alterar o processo de criação sem mexer em quem utiliza o objeto.
-- **SRP:** ajuda a separar responsabilidades.
-- **OCP:** permite adicionar novas formas de construção sem precisar alterar todo o código existente.
+- **Organização:** divide a construção em etapas menores.
+- **Legibilidade:** deixa mais claro quais configurações estão sendo realizadas.
+- **Manutenção:** facilita alterar o processo de construção.
+- **Flexibilidade:** permite criar diferentes configurações de um mesmo objeto.
+- **SRP:** ajuda a separar a responsabilidade de construir da responsabilidade de utilizar o objeto.
 
 ### Desvantagens
 
-- **Mais código:** pode exigir a criação de várias classes e métodos.
-- **Complexidade:** pode complicar o projeto quando usado para criar objetos simples.
+- **Mais código:** exige a criação de classes e métodos adicionais.
+- **Complexidade:** pode tornar a implementação desnecessariamente complicada para objetos simples.
 
 ---
 
 ## Resumo
 
-O Builder facilita a criação de objetos complexos, dividindo a construção em etapas.
+O Builder organiza a criação de objetos dividindo sua construção em etapas.
 
-Em vez de criar tudo de uma vez, você monta o objeto aos poucos, com mais controle e organização.
+Em vez de passar todas as informações de uma vez, você configura cada parte separadamente e, ao final, utiliza `build()` para obter o objeto pronto.
 
-**Não precisa usar Builder para qualquer objeto. Se um construtor simples resolve o problema, não há necessidade de complicar.**
+**Builder = construir um objeto aos poucos, de maneira organizada e controlada.**
