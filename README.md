@@ -1,1 +1,1 @@
-Parei na aula de singleton na pratica, ultimo modulo do video que e sobre function
+Parei na aula de builder na pratica
