@@ -1,6 +1,41 @@
-import { Logs } from './logs';
+import { LogsSingleton } from './logs-singleton';
 
-const instanceLogs = Logs;
-const instanceLogs2 = Logs;
+const myFistLog = LogsSingleton.instance;
 
-console.log(instanceLogs == instanceLogs2);
+myFistLog.add({
+    msg: 'Mod users',
+    createdAt: new Date(),
+});
+
+myFistLog.add({
+    msg: 'Mod agenda',
+    createdAt: new Date(),
+});
+
+myFistLog.add({
+    msg: 'Mod emails',
+    createdAt: new Date(),
+});
+
+myFistLog.show();
+
+const mySecondLog = LogsSingleton.instance;
+
+mySecondLog.add({
+    msg: 'Mod resposta rapida',
+    createdAt: new Date(),
+});
+
+mySecondLog.add({
+    msg: 'Mod lista de arquivos',
+    createdAt: new Date(),
+});
+
+mySecondLog.add({
+    msg: 'Mod audio',
+    createdAt: new Date(),
+});
+
+mySecondLog.show();
+
+console.log(`As instâncias são as mesmas? ${mySecondLog == myFistLog}`);
