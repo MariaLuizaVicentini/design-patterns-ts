@@ -11,9 +11,13 @@ export class LogRecorder {
         logRecords.splice(index, 1);
     }
 
+    allRemove(): void {
+        logRecords.length = 0;
+    }
+
     show(): void {
         for (const log of logRecords) {
             console.log(log);
         }
     }
-};
+}
