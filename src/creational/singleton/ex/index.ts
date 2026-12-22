@@ -1,41 +1,22 @@
+import { LogRecorder } from './logs-module';
 import { LogsSingleton } from './logs-singleton';
 
-const myFistLog = LogsSingleton.instance;
 
-myFistLog.add({
-    msg: 'Mod users',
+const recorder = new LogRecorder();
+
+recorder.add({
+    msg: 'log 1',
     createdAt: new Date(),
-});
+})
 
-myFistLog.add({
-    msg: 'Mod agenda',
+recorder.add({
+    msg: 'log 2',
     createdAt: new Date(),
-});
+})
 
-myFistLog.add({
-    msg: 'Mod emails',
-    createdAt: new Date(),
-});
+console.log('Antes da remoção');
+recorder.show();
 
-myFistLog.show();
-
-const mySecondLog = LogsSingleton.instance;
-
-mySecondLog.add({
-    msg: 'Mod resposta rapida',
-    createdAt: new Date(),
-});
-
-mySecondLog.add({
-    msg: 'Mod lista de arquivos',
-    createdAt: new Date(),
-});
-
-mySecondLog.add({
-    msg: 'Mod audio',
-    createdAt: new Date(),
-});
-
-mySecondLog.show();
-
-console.log(`As instâncias são as mesmas? ${mySecondLog == myFistLog}`);
+console.log('Depois da remoção');
+recorder.allRemove();
+recorder.show();
